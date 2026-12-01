@@ -27,3 +27,16 @@ For branch `feature/de10-standalone-runtime`, commit `c3a29343c426e510e60659ce4f
 - **Python and RTL smoke tests:** PASS (run #73). Existing Python unit tests and the CNN RTL compile/run smoke test passed.
 
 These checks validate source syntax and the included simulation testbenches under Icarus Verilog. They do not validate real trained-weight accuracy, bit-exact parity with PyTorch, Quartus synthesis/timing/resource use, Platform Designer generation, HPS Linux boot, VGA monitor lock, or operation on a physical DE10-Standard board.
+
+
+## Python–Verilog golden comparison update
+
+A bit-exact comparison pipeline is now included in the repository. The Python tool computes reference INT32 logits from INT8/Q24 ROM weights, exports the test input/expected output vectors, runs Icarus Verilog, and updates `report/VERILOG_PYTHON_COMPARISON.md`. The golden testbench compares five logits and the class output; the ModelSim do-file can run the same vectors.
+
+Current limitations:
+- The repository still contains zero-placeholder ROM weights.
+- The test split and best_model.pt checkpoint must be created locally by preprocessing/training.
+- CI compiles the golden testbench and checks the Python script syntax; it does not execute real-weight parity without those data artifacts.
+- No new accuracy, latency, resource-utilization, Quartus timing, or physical-board result is claimed.
+
+Run `python -m algoritma.compare_verilog --samples 5` after training and exporting weights to perform the numerical comparison. See `report/VERILOG_PYTHON_COMPARISON.md`.

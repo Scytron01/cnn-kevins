@@ -550,3 +550,25 @@ python -m algoritma.export_verilog_weights
 ```
 
 Foto katalog tersebut bukan foto kondisi laundry lapangan; hasil perlu divalidasi lagi memakai foto pakaian nyata.
+
+
+---
+
+## 11. Validasi bit-exact CNN Python vs Verilog
+
+Proyek menyediakan pembanding numerik untuk memastikan RTL mengikuti model Python setelah kuantisasi INT8. Referensi Python membaca bobot, bias, dan multiplier Q24 dari file ROM .mem yang sama dengan cnn_top.v. Testbench verilog/tb_cnn_golden.v membandingkan lima logit INT32 dan kelas ArgMax untuk setiap sampel.
+
+Urutan menjalankan dari root repository:
+
+~~~bash
+python -m algoritma.prepare_fashion_images
+python -m algoritma.train --epochs 40 --batch-size 32
+python -m algoritma.export_verilog_weights
+python -m algoritma.compare_verilog --samples 5
+~~~
+
+Komparasi memerlukan split uji dataset/processed/laundry64_test.npz, checkpoint hasil training, bobot hasil ekspor, serta Icarus Verilog (iverilog dan vvp). Untuk simulasi ModelSim, jalankan do verilog/run_cnn_golden.do setelah vektor golden dibuat.
+
+Laporan hasil otomatis berada di report/VERILOG_PYTHON_COMPARISON.md. Status awal laporan adalah **belum diuji dengan bobot training aktual**, karena file ROM di repository masih placeholder nol. Jangan menganggap smoke test atau kelas default sebagai bukti akurasi.
+
+**Interpretasi hasil:** Python FP32 vs Python INT8 mengukur pengaruh kuantisasi. Python INT8 vs Verilog harus cocok bit-exact untuk kelima logit dan kelas keluaran. Kecocokan tersebut tidak sama dengan akurasi terhadap label dataset dan tidak menggantikan Quartus synthesis atau pengujian board.

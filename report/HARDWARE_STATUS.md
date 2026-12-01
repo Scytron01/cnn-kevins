@@ -25,3 +25,15 @@ The selected standalone design uses the HPS ARM Linux processor for USB/MicroSD,
 - ModelSim/Icarus test, Quartus synthesis, timing/resource report, VGA monitor validation, and physical DE10-Standard test.
 
 Do not claim end-to-end standalone operation until the HPS image, Platform Designer system, FPGA bitstream, real weight files, RTL-vs-Python validation, and board test have all passed.
+
+
+## Python–Verilog bit-exact validation update
+
+The repository now contains the comparison harness and golden testbench:
+
+- `algoritma/compare_verilog.py` implements a Python INT8/Q24 reference that reads the same exported ROM files as the RTL.
+- `verilog/tb_cnn_golden.v` checks all five signed INT32 FC2 logits and the ArgMax class against generated vectors.
+- `verilog/run_cnn_golden.do` runs the same vector-based testbench in ModelSim.
+- `report/VERILOG_PYTHON_COMPARISON.md` documents the method and is updated with the sample table and simulator log after a successful local golden comparison.
+
+**Runtime parity remains pending.** The committed ROMs are still zero placeholders; the actual trained checkpoint and held-out NPZ split are generated locally and are not present in the repository. The new testbench is compiled by CI, while the original CNN smoke test remains the simulator execution test until real golden vectors are generated. Do not report parity or classifier accuracy until the golden comparison has been executed with exported trained weights.
