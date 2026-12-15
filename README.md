@@ -2,7 +2,7 @@
 
 **Kevin Kidney Sumual | 101022300012**
 
-**LINK YOUTUBE TUGAS FPGA: https://youtu.be/ilJ1IF4HO3g**
+!!**LINK YOUTUBE TUGAS FPGA: https://youtu.be/ilJ1IF4HO3g**!!
 
 Proyek ini mengembangkan sistem klasifikasi pakaian laundry menjadi lima kelas berdasarkan siluet. Dataset gambar aktif berasal dari [Fashion Product Images (Small) — Kaggle](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small) (`paramaggarwal/fashion-product-images-small`), dengan pemetaan `articleType` ke lima kelas laundry. Pipeline Python menyiapkan JPG berfolder train/valid/test, mengekstrak siluet 64×64 dan fitur geometri, melatih CNN, serta mengevaluasi model. Bagian FPGA diarahkan ke Intel Cyclone V melalui Quartus Prime Lite, ModelSim-Altera, dan Ashling RiscFree.
 
