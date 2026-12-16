@@ -1,4 +1,4 @@
-# Tutorial Implementasi SoC di Board DE10-Standard
+# Tugas FPGA & SOC
 
 Video Running LED dengan Shift Register pada FPGA di Tel-U
 
